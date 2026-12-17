@@ -1,0 +1,57 @@
+#include <windows.h>
+
+#define IDI_APPICON 101
+#define IDI_TRAY_IDLE 111
+#define IDI_TRAY_CONNECTING 112
+#define IDI_TRAY_ACTIVE 113
+#define IDI_TRAY_MUTED 114
+
+IDI_APPICON ICON "app.ico"
+IDI_TRAY_IDLE ICON "tray-idle.ico"
+IDI_TRAY_CONNECTING ICON "tray-connecting.ico"
+IDI_TRAY_ACTIVE ICON "tray-active.ico"
+IDI_TRAY_MUTED ICON "tray-muted.ico"
+
+1 RT_MANIFEST "app.manifest"
+
+ICON_SETTINGS  RCDATA "icons/settings-64.png"
+ICON_CLOSE     RCDATA "icons/x-64.png"
+ICON_BT        RCDATA "icons/bluetooth-64.png"
+ICON_REFRESH   RCDATA "icons/refresh-cw-64.png"
+ICON_POWER     RCDATA "icons/power-64.png"
+ICON_VOLUME    RCDATA "icons/volume-2-64.png"
+ICON_VOL_MUTE  RCDATA "icons/volume-x-64.png"
+ICON_VOL_LOW   RCDATA "icons/volume-64.png"
+ICON_VOL_MED   RCDATA "icons/volume-1-64.png"
+ICON_KEYBOARD  RCDATA "icons/keyboard-64.png"
+ICON_CHEVRON   RCDATA "icons/chevron-down-64.png"
+ICON_CHECK     RCDATA "icons/check-64.png"
+ICON_BELL      RCDATA "icons/bell-64.png"
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,1,1,0
+ PRODUCTVERSION 1,1,1,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName", "Aroosh"
+            VALUE "FileDescription", "Bluetooth Audio Receiver"
+            VALUE "FileVersion", "1.1.1.0"
+            VALUE "InternalName", "BTAR"
+            VALUE "OriginalFilename", "BTAR.exe"
+            VALUE "ProductName", "Bluetooth Audio Receiver"
+            VALUE "ProductVersion", "1.1.1.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

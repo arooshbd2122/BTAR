@@ -1,0 +1,57 @@
+name: Build Windows EXE
+
+# Runs on every push, and lets you manually trigger it from the Actions tab too.
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    # windows-2022 has VS 2022 + MSVC + Windows SDK + CMake already installed.
+    runs-on: windows-2022
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+
+      - name: Build (Release)
+        id: build
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          cmake --build build --config Release 2>&1 | Tee-Object -FilePath build.log
+          exit $LASTEXITCODE
+
+      # Failed builds show the compiler lines as annotations, which are visible
+      # without downloading the log.
+      - name: Report compiler errors
+        if: steps.build.outcome == 'failure'
+        shell: pwsh
+        run: |
+          $errors = Select-String -Path build.log -Pattern 'error C\d|error LNK\d|error RC\d|fatal error' | Select-Object -First 25
+          if (-not $errors) {
+            $tail = Get-Content build.log -Tail 20 -ErrorAction SilentlyContinue
+            foreach ($line in $tail) {
+              $m = $line.Trim() -replace '%', '%25' -replace "`r", '' -replace "`n", '%0A'
+              if ($m.Length -gt 900) { $m = $m.Substring(0, 900) }
+              Write-Output "::error::$m"
+            }
+          } else {
+            foreach ($e in $errors) {
+              $m = $e.Line.Trim() -replace '%', '%25' -replace "`r", '' -replace "`n", '%0A'
+              if ($m.Length -gt 900) { $m = $m.Substring(0, 900) }
+              Write-Output "::error::$m"
+            }
+          }
+          exit 1
+
+      - name: Upload EXE as downloadable artifact
+        if: steps.build.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: BTAR-Windows
+          path: build/Release/BTAR.exe

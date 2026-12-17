@@ -1,0 +1,49 @@
+# Build output
+build/
+build-*/
+out/
+bin/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+
+# Compiled artifacts
+*.obj
+*.o
+*.lib
+*.exp
+*.pdb
+*.ilk
+*.idb
+*.tlog
+*.res
+*.exe
+
+# Logs
+*.log
+logs/
+
+# Visual Studio
+.vs/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.VC.opendb
+
+# Python helpers
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node helpers used by icon rendering
+node_modules/
+
+# Local files
+*.local.ini
+Thumbs.db
+Desktop.ini
